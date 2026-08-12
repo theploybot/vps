@@ -31,8 +31,17 @@ runs:
         mkdir -p ~/.ssh
         chmod 700 ~/.ssh
 
-        # Private key
-        printf '%s' "${{ inputs.private_key }}" | tr -d '\r' > ~/.ssh/id_rsa
+        # Private key.
+        #
+        # '%s\n', not '%s': OpenSSH rejects a private key whose final
+        # "-----END ... KEY-----" line has no terminating newline, with the
+        # unhelpful "Load key: error in libcrypto". `gh secret set` strips the
+        # trailing newline from a key piped in from a file, so writing the
+        # value verbatim produces exactly that broken file. A key that already
+        # ends in a newline is unharmed by a second one — OpenSSH tolerates
+        # trailing blank lines — so adding it unconditionally is safe for
+        # secrets set through the web UI, which do retain theirs.
+        printf '%s\n' "${{ inputs.private_key }}" | tr -d '\r' > ~/.ssh/id_rsa
         chmod 600 ~/.ssh/id_rsa
 
         # Pinned host keys
