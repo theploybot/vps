@@ -51,8 +51,8 @@ if [ -n "$NGINX_CONTAINER" ]; then
 #!/usr/bin/env bash
 set -euo pipefail
 NGINX_CONTAINER="${NGINX_CONTAINER}"
-if sudo docker ps --format '{{.Names}}' | grep -q "^\\\${NGINX_CONTAINER}\$"; then
-  sudo docker exec "\\\${NGINX_CONTAINER}" nginx -s reload
+if sudo docker ps --format '{{.Names}}' | grep -q "^\${NGINX_CONTAINER}\$"; then
+  sudo docker exec "\${NGINX_CONTAINER}" nginx -s reload
 fi
 HOOK
   sudo chmod 755 "$HOOK_DIR/reload-nginx.sh"
